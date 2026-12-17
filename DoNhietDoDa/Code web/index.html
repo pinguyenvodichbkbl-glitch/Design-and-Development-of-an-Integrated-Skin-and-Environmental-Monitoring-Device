@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giám Sát Nhiệt Độ Bề Mặt & Vi Khí Hậu ESP32</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header & Trạng thái kết nối -->
+        <header class="header">
+            <div>
+                <h1>Giám Sát Nhiệt Độ & Vi Khí Hậu</h1>
+                <p class="subtitle">Cảm biến: MLX90614 (Bề mặt) & SHT2x (Không khí) • Ngưỡng cảnh báo: > 38.0°C</p>
+            </div>
+            <div class="header-actions">
+                <div id="connection-badge" class="badge badge-waiting">
+                    <span class="dot"></span>
+                    <span id="connection-text">Đang kết nối Backend...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Lưới 3 thẻ thông số chính -->
+        <section class="cards-grid">
+            <!-- Thẻ 1: Nhiệt độ bề mặt (MLX90614) -->
+            <div id="surface-card" class="card surface-card">
+                <div class="card-header-row">
+                    <span class="card-title">Nhiệt độ bề mặt (MLX90614)</span>
+                    <span id="alert-badge" class="pill pill-normal">Bình thường</span>
+                </div>
+                <div class="metric-value">
+                    <span id="surface-temp">--</span><span class="unit">°C</span>
+                </div>
+                <div id="status-text" class="card-subtext">Chờ tín hiệu từ ESP32</div>
+            </div>
+
+            <!-- Thẻ 2: Nhiệt độ không khí (SHT2x) -->
+            <div class="card air-card">
+                <div class="card-title">Nhiệt độ không khí (SHT2x)</div>
+                <div class="metric-value">
+                    <span id="air-temp">--</span><span class="unit">°C</span>
+                </div>
+                <div class="card-subtext">Môi trường xung quanh</div>
+            </div>
+
+            <!-- Thẻ 3: Độ ẩm không khí (SHT2x) -->
+            <div class="card humidity-card">
+                <div class="card-title">Độ ẩm không khí (SHT2x)</div>
+                <div class="metric-value">
+                    <span id="humidity">--</span><span class="unit">%RH</span>
+                </div>
+                <div class="card-subtext">Cập nhật: <span id="last-updated">--</span></div>
+            </div>
+        </section>
+
+        <!-- Biểu đồ lịch sử các lần nhấn nút đo -->
+        <section class="card chart-section">
+            <div class="section-header">
+                <div>
+                    <div class="card-title" style="margin-bottom: 4px;">Biểu đồ lịch sử các lần đo</div>
+                    <div class="card-subtext">Tổng số mẫu đã lưu: <strong id="record-count">0</strong> lần nhấn đo</div>
+                </div>
+                <button id="clear-history-btn" class="btn-danger-outline">Xóa lịch sử đo</button>
+            </div>
+            <div class="chart-container">
+                <canvas id="sensorChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Bảng nhật ký chi tiết các lần nhấn nút đo -->
+        <section class="card table-section">
+            <div class="card-title">Nhật ký dữ liệu chi tiết (Mới nhất ở trên)</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thời gian đo</th>
+                            <th>Nhiệt độ bề mặt (°C)</th>
+                            <th>Nhiệt độ không khí (°C)</th>
+                            <th>Độ ẩm (%RH)</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <tr>
+                            <td colspan="5" class="empty-row">Chưa có dữ liệu lịch sử từ Backend</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+:root {
+    --bg-color: #f3f6f9;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --surface-accent: #f97316;
+    --air-accent: #0ea5e9;
+    --hum-accent: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 24px 16px;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Badge trạng thái kết nối */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.badge-waiting { background-color: #fef3c7; color: #b45309; }
+.badge-waiting .dot { background-color: var(--warning); }
+
+.badge-online { background-color: #dcfce7; color: #15803d; }
+.badge-online .dot { background-color: var(--success); }
+
+.badge-offline { background-color: #fee2e2; color: #b91c1c; }
+.badge-offline .dot { background-color: var(--danger); }
+
+/* Lưới 3 thẻ thông số */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.surface-card { border-top-color: var(--surface-accent); }
+.air-card { border-top-color: var(--air-accent); }
+.humidity-card { border-top-color: var(--hum-accent); }
+
+/* Trạng thái quá nhiệt > 38.0°C */
+.surface-card.alert-active {
+    border-color: var(--danger);
+    border-top-width: 4px;
+    background-color: #fef2f2;
+}
+
+.card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 14px;
+}
+
+.card-header-row .card-title {
+    margin-bottom: 0;
+}
+
+.metric-value {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.metric-value .unit {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.card-subtext {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Nhãn trạng thái trên thẻ bề mặt */
+.pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pill-normal { background-color: #dcfce7; color: #15803d; }
+.pill-danger { background-color: #ef4444; color: #ffffff; }
+
+/* Biểu đồ */
+.chart-section {
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.chart-container {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.btn-danger-outline {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-danger-outline:hover {
+    background: var(--danger);
+    color: #ffffff;
+}
+
+/* Bảng nhật ký */
+.table-wrapper {
+    overflow-x: auto;
+    max-height: 320px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+.empty-row {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 24px;
+}
+
+.row-alert {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-weight: 600;
+}
